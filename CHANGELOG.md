@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added safe Markdown to HTML conversion with AST-based parser, URL scheme validation, and extension support for tables and task lists.
 - Initial project structure from the factory utility template.
