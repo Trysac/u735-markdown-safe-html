@@ -4,62 +4,20 @@ declare(strict_types=1);
 
 namespace Trysac\MarkdownSafeHtml\Tests;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Trysac\MarkdownSafeHtml\BlankInputException;
 use Trysac\MarkdownSafeHtml\Text;
 
-/**
- * Tests of the public API.
- *
- * @internal
- */
 final class TextTest extends TestCase
 {
-    /**
-     * @return iterable<string, array{string, string}>
-     */
-    public static function examples(): iterable
+    public function testTextEscapesHtml(): void
     {
-        yield 'surrounding spaces' => ['  Hello World ', 'hello world'];
-
-        yield 'upper case' => ['ABC', 'abc'];
-
-        yield 'tabs and newlines' => ["\tx\n", 'x'];
+        $text = new Text('<script>alert("x")</script>');
+        self::assertSame('&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;', $text->toHtml());
     }
 
-    /**
-     * @return iterable<string, array{string}>
-     */
-    public static function blanks(): iterable
+    public function testTextKeepsContent(): void
     {
-        yield 'empty' => [''];
-
-        yield 'spaces' => ['   '];
-
-        yield 'tab and newline' => ["\t\n"];
-    }
-
-    #[DataProvider('examples')]
-    public function testTrimsAndLowercases(string $input, string $want): void
-    {
-        self::assertSame($want, Text::normalize($input));
-    }
-
-    #[DataProvider('blanks')]
-    public function testRejectsBlankInput(string $input): void
-    {
-        $this->expectException(BlankInputException::class);
-        $this->expectExceptionMessage('input is blank');
-        Text::normalize($input);
-    }
-
-    public function testTheExceptionKeepsItsMessageAndCause(): void
-    {
-        $cause = new \RuntimeException('cause');
-        $error = new BlankInputException('custom', $cause);
-        self::assertSame('custom', $error->getMessage());
-        self::assertSame($cause, $error->getPrevious());
-        self::assertSame(0, $error->getCode());
+        $text = new Text('hello');
+        self::assertSame('hello', $text->getContent());
     }
 }

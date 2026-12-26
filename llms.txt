@@ -1,16 +1,15 @@
 # markdown-safe-html
 
-> Markdown to safe HTML for PHP 8.4: escapes raw HTML, checks URL schemes and adds tables, task lists and custom extensions Composer package `trysac/u735-markdown-safe-html`, namespace `Trysac\MarkdownSafeHtml`, MIT
-> licensed, PHP >= 8.4, standard library only.
+> Markdown to safe HTML for PHP 8.4: escapes raw HTML, checks URL schemes and supports tables, task lists and node-based custom extensions. Composer package `trysac/u735-markdown-safe-html`, namespace `Trysac\MarkdownSafeHtml`, MIT licensed, PHP >= 8.4, standard library only.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
-- [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
-- [Testing](docs/TESTING.md): how to run and extend the tests
+- [README](README.md): problem, installation, usage example, public API
+- [Architecture](docs/ARCHITECTURE.md): parser, AST nodes, extensions, URL safety and limits
+- [Testing](docs/TESTING.md): commands and the test files in `tests/`
+- [Project record](docs/PROJECT.md): objective, scope and effort record
+- [Security notes](docs/SECURITY.md): threat model and limits
 
 ## Optional
 
 - [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
